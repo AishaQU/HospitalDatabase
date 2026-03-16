@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hospital Management System - Data Entry</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            background-color: #f4f7f6;
+            color: #333;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        header {
+            text-align: center;
+            margin-bottom: 40px;
+            border-bottom: 2px solid #007bff;
+            padding-bottom: 10px;
+        }
+        section {
+            background: #fff;
+            padding: 20px;
+            margin-bottom: 30px;
+            border-radius: 8px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+        h2 {
+            margin-top: 0;
+            color: #007bff;
+            border-bottom: 1px solid #eee;
+            padding-bottom: 10px;
+        }
+        .form-group {
+            margin-bottom: 15px;
+        }
+        label {
+            display: block;
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+        input[type="text"],
+        input[type="number"],
+        input[type="email"],
+        input[type="date"],
+        input[type="time"],
+        textarea {
+            width: 100%;
+            padding: 8px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            box-sizing: border-box; /* Ensures padding doesn't affect width */
+        }
+        button {
+            background-color: #007bff;
+            color: white;
+            padding: 10px 15px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+        button:hover {
+            background-color: #0056b3;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>Medical Database Management</h1>
+        <p>Enter record details below for each table.</p>
+    </header>
+
+    <section>
+        <h2>Patient Information</h2>
+        <form action="#" method="POST">
+            <div class="form-group">
+                <label for="patNo">Patient Number (PK):</label>
+                <input type="number" id="patNo" name="patNo" required>
+            </div>
+            <div class="form-group">
+                <label for="patFirstName">First Name:</label>
+                <input type="text" id="patFirstName" name="patFirstName">
+            </div>
+            <div class="form-group">
+                <label for="patLastName">Last Name:</label>
+                <input type="text" id="patLastName" name="patLastName">
+            </div>
+            <div class="form-group">
+                <label for="patStreet">Street:</label>
+                <input type="text" id="patStreet" name="patStreet">
+            </div>
+            <div class="form-group">
+                <label for="patCity">City:</label>
+                <input type="text" id="patCity" name="patCity">
+            </div>
+            <div class="form-group">
+                <label for="patState">State:</label>
+                <input type="text" id="patState" name="patState">
+            </div>
+            <div class="form-group">
+                <label for="patZip">Zip Code:</label>
+                <input type="text" id="patZip" name="patZip">
+            </div>
+            <div class="form-group">
+                <label for="patEmail">Email:</label>
+                <input type="email" id="patEmail" name="patEmail">
+            </div>
+            <button type="submit">Add Patient</button>
+        </form>
+    </section>
+
+    <section>
+        <h2>Doctor Details</h2>
+        <form action="#" method="POST">
+            <div class="form-group">
+                <label for="docNo">Doctor Number (PK):</label>
+                <input type="number" id="docNo" name="docNo" required>
+            </div>
+            <div class="form-group">
+                <label for="docFirstName">First Name:</label>
+                <input type="text" id="docFirstName" name="docFirstName">
+            </div>
+            <div class="form-group">
+                <label for="docLastName">Last Name:</label>
+                <input type="text" id="docLastName" name="docLastName">
+            </div>
+            <div class="form-group">
+                <label for="docPhone">Phone:</label>
+                <input type="text" id="docPhone" name="docPhone">
+            </div>
+            <div class="form-group">
+                <label for="docEmail">Email:</label>
+                <input type="email" id="docEmail" name="docEmail">
+            </div>
+            <div class="form-group">
+                <label for="docSpec">Specialization:</label>
+                <input type="text" id="docSpec" name="docSpec">
+            </div>
+            <div class="form-group">
+                <label for="docDept">Department:</label>
+                <input type="text" id="docDept" name="docDept">
+            </div>
+            <button type="submit">Add Doctor</button>
+        </form>
+    </section>
+
+    <section>
+        <h2>Schedule Appointment</h2>
+        <form action="#" method="POST">
+            <div class="form-group">
+                <label for="appNo">Appointment Number (PK):</label>
+                <input type="number" id="appNo" name="appNo" required>
+            </div>
+            <div class="form-group">
+                <label for="appDate">Date:</label>
+                <input type="date" id="appDate" name="appDate">
+            </div>
+            <div class="form-group">
+                <label for="appTime">Time:</label>
+                <input type="time" id="appTime" name="appTime">
+            </div>
+            <div class="form-group">
+                <label for="appRoom">Room Number:</label>
+                <input type="text" id="appRoom" name="appRoom">
+            </div>
+            <div class="form-group">
+                <label for="appStatus">Status:</label>
+                <input type="text" id="appStatus" name="appStatus">
+            </div>
+            <div class="form-group">
+                <label for="patNoFK">Patient Number (FK):</label>
+                <input type="number" id="patNoFK" name="patNoFK">
+            </div>
+            <div class="form-group">
+                <label for="docNoFK">Doctor Number (FK):</label>
+                <input type="number" id="docNoFK" name="docNoFK">
+            </div>
+            <button type="submit">Create Appointment</button>
+        </form>
+    </section>
+
+    <section>
+        <h2>Treatment Records</h2>
+        <form action="#" method="POST">
+            <div class="form-group">
+                <label for="treatNo">Treatment Number (PK):</label>
+                <input type="number" id="treatNo" name="treatNo" required>
+            </div>
+            <div class="form-group">
+                <label for="treatName">Treatment Name:</label>
+                <input type="text" id="treatName" name="treatName">
+            </div>
+            <div class="form-group">
+                <label for="treatDesc">Description:</label>
+                <textarea id="treatDesc" name="treatDesc" rows="3"></textarea>
+            </div>
+            <div class="form-group">
+                <label for="treatCost">Cost:</label>
+                <input type="number" step="0.01" id="treatCost" name="treatCost">
+            </div>
+            <div class="form-group">
+                <label for="treatStat">Status:</label>
+                <input type="text" id="treatStat" name="treatStat">
+            </div>
+            <button type="submit">Save Treatment</button>
+        </form>
+    </section>
+
+    <section>
+        <h2>Assign Treatment to Appointment</h2>
+        <form action="#" method="POST">
+            <div class="form-group">
+                <label for="appNoFK2">Appointment Number (PK, FK):</label>
+                <input type="number" id="appNoFK2" name="appNoFK2" required>
+            </div>
+            <div class="form-group">
+                <label for="treatNoFK2">Treatment Number (PK, FK):</label>
+                <input type="number" id="treatNoFK2" name="treatNoFK2" required>
+            </div>
+            <button type="submit">Link Treatment</button>
+        </form>
+    </section>
+
+</body>
+</html>
